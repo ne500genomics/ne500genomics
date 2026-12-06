@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diversity calculator | Ne500 Genomics</title>
+<meta name="description" content="Estimate how fast a small, isolated population could lose genetic diversity and build up inbreeding, and how much new animals could help. Illustrative only.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ne500 Genomics">
+<meta property="og:title" content="Diversity calculator | Ne500 Genomics">
+<meta property="og:description" content="Estimate how fast a small, isolated population could lose genetic diversity and build up inbreeding, and how much new animals could help. Illustrative only.">
+<meta property="og:image" content="https://ne500genomics.github.io/ne500genomics/assets/logo.png">
+<meta property="og:image:alt" content="Ne500 Genomics logo: a DNA helix with an adder as one strand and a bird on the top rung">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Diversity calculator | Ne500 Genomics">
+<meta name="twitter:description" content="Estimate how fast a small, isolated population could lose genetic diversity and build up inbreeding, and how much new animals could help. Illustrative only.">
+<meta name="twitter:image" content="https://ne500genomics.github.io/ne500genomics/assets/logo.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Ne500 Genomics home"><span class="brand-mark"><img src="assets/logo.png" alt="" width="82" height="72"></span><span class="brand-text"><span class="brand-name">Ne500</span><span class="brand-sub">Genomics</span></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="questions.html">Questions</a><a href="learn.html">Films</a><a href="methods.html">Choosing a method</a><a href="glossary.html">Glossary</a><a href="services.html">Services</a><a href="about.html">About</a><a class="btn" href="about.html#contact">Book a scoping call</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="page-head"><div class="wrap">
+  <div class="eyebrow">Diversity calculator</div>
+  <h1>How fast could your population lose its genetic diversity?</h1>
+  <p>Enter a few rough numbers to see how genetic diversity and inbreeding might change over time in a small, isolated population, and how much a trickle of new animals could help.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="callout calc-caveat">
+    <p><strong>Illustrative only.</strong> This calculator uses a simple textbook model of genetic drift. It assumes the population stays the same size, mates at random, is not affected by selection or new mutations, and is closed apart from any new animals you add. Real populations are often smaller, more fragmented or more variable than this, and effective population size is hard to guess from a count. Treat the results as a rough guide to what might happen, not a prediction for your site. Only genetic data can tell you where a population really stands.</p>
+  </div>
+
+  <div class="calc">
+    <form class="calc-inputs" id="calc-form" onsubmit="return false">
+      <h2>Your population</h2>
+
+      <label for="in-n">Number of adult animals</label>
+      <div class="calc-row"><input type="range" id="in-n-r" min="10" max="5000" step="10" value="200"><input type="number" id="in-n" min="2" max="100000" value="200"></div>
+
+      <fieldset class="calc-mode">
+        <legend>Effective population size (Ne)</legend>
+        <label><input type="radio" name="mode" value="ratio" checked> Estimate it from the number of animals</label>
+        <label><input type="radio" name="mode" value="direct"> I know the Ne</label>
+      </fieldset>
+
+      <div id="ratio-box">
+        <label for="in-ratio">Share of animals that effectively contribute to the next generation (Ne / N)</label>
+        <div class="calc-row"><input type="range" id="in-ratio-r" min="0.02" max="0.6" step="0.01" value="0.15"><input type="number" id="in-ratio" min="0.01" max="1" step="0.01" value="0.15"></div>
+        <p class="note">In wild animals Ne is often around a tenth to a fifth of the number counted, but it varies widely between species and sites.</p>
+      </div>
+      <div id="direct-box" hidden>
+        <label for="in-ne">Effective population size (Ne)</label>
+        <div class="calc-row"><input type="range" id="in-ne-r" min="2" max="2000" step="1" value="30"><input type="number" id="in-ne" min="1" max="100000" value="30"></div>
+      </div>
+
+      <label for="in-gen">Generation time (years)</label>
+      <div class="calc-row"><input type="range" id="in-gen-r" min="1" max="20" step="0.5" value="5"><input type="number" id="in-gen" min="0.5" max="50" step="0.5" value="5"></div>
+      <p class="note">The average age of parents. Check the figure for your species.</p>
+
+      <label for="in-years">Years to look ahead</label>
+      <div class="calc-row"><input type="range" id="in-years-r" min="10" max="300" step="10" value="100"><input type="number" id="in-years" min="5" max="1000" step="5" value="100"></div>
+
+      <label for="in-mig">New, unrelated animals arriving per generation</label>
+      <div class="calc-row"><input type="range" id="in-mig-r" min="0" max="10" step="0.5" value="0"><input type="number" id="in-mig" min="0" max="100" step="0.5" value="0"></div>
+      <p class="note">From natural movement through a restored link, or planned releases from a healthy population that breed successfully.</p>
+    </form>
+
+    <div class="calc-results" aria-live="polite">
+      <div class="calc-stats">
+        <div class="stat"><div class="stat-label">Effective population size</div><div class="stat-value" id="out-ne">-</div><div class="stat-badge" id="out-badge"></div></div>
+        <div class="stat"><div class="stat-label" id="out-div-label">Diversity left after 100 years</div><div class="stat-value" id="out-div">-</div><div class="stat-sub" id="out-div-sub"></div></div>
+        <div class="stat"><div class="stat-label" id="out-f-label">Inbreeding after 100 years</div><div class="stat-value" id="out-f">-</div><div class="stat-sub" id="out-f-sub"></div></div>
+      </div>
+      <figure class="calc-chart">
+        <svg id="chart" viewBox="0 0 640 360" role="img" aria-labelledby="chart-title"><title id="chart-title">Genetic diversity remaining over time</title></svg>
+        <figcaption><span class="key key-solid"></span> Your population &nbsp; <span class="key key-dash"></span> Populations with an Ne of 50 and 500, for comparison. The vertical axis shows the share of today's genetic diversity remaining; it does not always start at 0%.</figcaption>
+      </figure>
+      <p id="out-summary" class="calc-summary"></p>
+    </div>
+  </div>
+
+  <h2>How this works</h2>
+  <p>In every generation, chance decides which genetic variants are passed on. In a population with an effective size of Ne, about 1 / (2 &times; Ne) of the remaining diversity is lost each generation, and inbreeding rises by the same amount. New, unrelated animals bring variation back in. The calculator repeats this generation by generation.</p>
+  <p>The thresholds come from the 50/500 rule: an Ne of at least 50 limits inbreeding in the short term, and at least 500 keeps a population able to adapt over the long term. <a href="about.html#name">More on Ne 50 and Ne 500</a>, or read <a href="reading.html">the research behind it</a>.</p>
+  <div class="callout"><p>Want to know your population's real Ne, inbreeding and diversity? Genetic data from a handful of animals is enough to start.</p><div class="btn-row"><a class="btn" href="about.html#contact">Book a free scoping call</a><a class="btn ghost" href="methods.html">See which method you need</a></div></div>
+</div></section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pairs = [["in-n", "in-n-r"], ["in-ratio", "in-ratio-r"], ["in-ne", "in-ne-r"], ["in-gen", "in-gen-r"], ["in-years", "in-years-r"], ["in-mig", "in-mig-r"]];
+  pairs.forEach(function (p) {
+    var num = $(p[0]), rng = $(p[1]);
+    rng.addEventListener("input", function () { num.value = rng.value; update(); });
+    num.addEventListener("input", function () { rng.value = num.value; update(); });
+  });
+  document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      var direct = document.querySelector('input[name="mode"]:checked').value === "direct";
+      $("ratio-box").hidden = direct; $("direct-box").hidden = !direct; update();
+    });
+  });
+
+  function val(id, lo, hi, dflt) {
+    var v = parseFloat($(id).value);
+    if (!isFinite(v)) v = dflt;
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  // Inbreeding recursion with immigration of unrelated animals (island model):
+  // F' = [1/(2Ne) + (1 - 1/(2Ne)) F] (1 - m)^2, with m = migrants / Ne.
+  function series(ne, gens, migrants) {
+    var m = Math.min(1, migrants / ne), F = 0, out = [1];
+    for (var t = 1; t <= gens; t++) {
+      F = (1 / (2 * ne) + (1 - 1 / (2 * ne)) * F) * (1 - m) * (1 - m);
+      out.push(1 - F);
+    }
+    return out;
+  }
+
+  function fmtPct(x) { return (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%"; }
+  function fmtNe(x) { return x >= 100 ? Math.round(x).toLocaleString("en-GB") : (Math.round(x * 10) / 10).toString(); }
+
+  function update() {
+    var n = val("in-n", 2, 100000, 200);
+    var direct = document.querySelector('input[name="mode"]:checked').value === "direct";
+    var ne = direct ? val("in-ne", 1, 100000, 30) : Math.max(1, n * val("in-ratio", 0.01, 1, 0.15));
+    var gen = val("in-gen", 0.5, 50, 5), years = val("in-years", 5, 1000, 100), mig = val("in-mig", 0, 100, 0);
+    var gens = Math.max(1, Math.round(years / gen));
+    var s = series(ne, gens, mig), last = s[s.length - 1];
+
+    $("out-ne").textContent = fmtNe(ne);
+    var b = $("out-badge");
+    if (ne < 50) { b.textContent = "Below Ne 50: short-term inbreeding risk"; b.className = "stat-badge red"; }
+    else if (ne < 500) { b.textContent = "Between Ne 50 and 500: long-term concern"; b.className = "stat-badge amber"; }
+    else { b.textContent = "Above Ne 500"; b.className = "stat-badge green"; }
+    $("out-div-label").textContent = "Diversity left after " + years + " years";
+    $("out-div").textContent = fmtPct(last);
+    $("out-div-sub").textContent = "about " + gens + " generation" + (gens === 1 ? "" : "s");
+    $("out-f-label").textContent = "Inbreeding after " + years + " years";
+    $("out-f").textContent = "F = " + (1 - last).toFixed(3);
+
+    // generation when F passes 0.125 (offspring of first cousins)
+    var cousin = -1;
+    for (var t = 1; t < s.length; t++) { if (1 - s[t] >= 0.125) { cousin = t; break; } }
+    $("out-f-sub").textContent = cousin > 0 ? "like first-cousin offspring by year " + Math.round(cousin * gen) : "stays below first-cousin level (0.125)";
+
+    var eq = mig > 0 ? 1 - 1 / (1 + 4 * mig * (1 - 1 / (2 * ne))) : null;
+    var txt = "With an effective size of " + fmtNe(ne) + (direct ? "" : " (from " + n.toLocaleString("en-GB") + " animals)") +
+      ", this population would keep about " + fmtPct(last) + " of today's diversity after " + years + " years.";
+    if (mig > 0) txt += " With " + mig + " new animal" + (mig === 1 ? "" : "s") + " arriving each generation, inbreeding would level off at around F = " + (1 - eq).toFixed(3) + " instead of rising indefinitely.";
+    else if (ne < 500) txt += " Try adding new animals per generation to see how restored links or genetic rescue could slow the loss.";
+    $("out-summary").textContent = txt;
+
+    draw(s, gen, years, gens, mig);
+  }
+
+  function draw(s, gen, years, gens, mig) {
+    var svg = $("chart"), W = 640, H = 360, L = 56, R = 16, T = 18, B = 46;
+    var ref50 = series(50, gens, 0), ref500 = series(500, gens, 0);
+    var lo = Math.min(Math.min.apply(null, s), ref50[ref50.length - 1]);
+    var ymin = Math.max(0, Math.floor((lo - 0.02) * 10) / 10);
+    var x = function (yr) { return L + (W - L - R) * yr / years; };
+    var y = function (v) { return T + (H - T - B) * (1 - (v - ymin) / (1 - ymin)); };
+    var path = function (arr) {
+      return arr.map(function (v, i) { return (i ? "L" : "M") + x(Math.min(years, i * gen)).toFixed(1) + "," + y(v).toFixed(1); }).join("");
+    };
+    var cs = getComputedStyle(document.documentElement);
+    var ink = cs.getPropertyValue("--ink").trim() || "#1D2420", muted = cs.getPropertyValue("--muted").trim() || "#5D685F",
+        line = cs.getPropertyValue("--line").trim() || "#D7DDD5", moss = cs.getPropertyValue("--moss").trim() || "#3F5B2E",
+        amber = cs.getPropertyValue("--amber").trim() || "#B06E14";
+    var h = '<title id="chart-title">Genetic diversity remaining over time</title>';
+    var tstep = (1 - ymin) <= 0.5 ? 0.1 : 0.25, ticks = [];
+    for (var tv = 1; tv >= ymin - 1e-9; tv -= tstep) ticks.push(Math.round(tv * 100) / 100);
+    ticks.forEach(function (v) {
+      h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + line + '"/>';
+      h += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" fill="' + muted + '">' + Math.round(v * 100) + '%</text>';
+    });
+    var step = years <= 50 ? 10 : years <= 150 ? 25 : years <= 400 ? 50 : 100;
+    for (var yr = 0; yr <= years + 1e-9; yr += step) {
+      h += '<text x="' + x(yr) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="12" fill="' + muted + '">' + yr + '</text>';
+    }
+    h += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="13" fill="' + ink + '">Years from now</text>';
+    var ref = [[50, "Ne 50"], [500, "Ne 500"]];
+    ref.forEach(function (r) {
+      var rs = r[0] === 50 ? ref50 : ref500;
+      h += '<path d="' + path(rs) + '" fill="none" stroke="' + amber + '" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.8"/>';
+      var lv = rs[rs.length - 1];
+      h += '<text x="' + (W - R - 4) + '" y="' + (y(lv) - 6) + '" text-anchor="end" font-size="11" fill="' + amber + '">' + r[1] + '</text>';
+    });
+    h += '<path d="' + path(s) + '" fill="none" stroke="' + moss + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    var lv2 = s[s.length - 1];
+    h += '<circle cx="' + x(Math.min(years, (s.length - 1) * gen)) + '" cy="' + y(lv2) + '" r="5" fill="' + moss + '"/>';
+    svg.innerHTML = h;
+  }
+
+  update();
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Ne500 Genomics. Genomic evidence for conservation decisions.</div>
+    <nav><a href="learn.html">Films</a><a href="methods.html">Choosing a method</a><a href="glossary.html">Glossary</a><a href="calculator.html">Diversity calculator</a><a href="reading.html">Further reading</a><a href="about.html#contact">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>
