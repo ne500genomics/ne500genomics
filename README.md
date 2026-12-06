@@ -1,7 +1,7 @@
 # Ne500 Genomics website
 
-The public website for Ne500 Genomics, published free with GitHub Pages at
-https://ne500genomics.github.io (and at your own domain once it is connected).
+The public website for Ne500 Genomics, published free with GitHub Pages at https://ne500genomics.co.uk.
+The `CNAME` file tells GitHub which domain to use: don't delete it.
 
 ## Editing text yourself
 
