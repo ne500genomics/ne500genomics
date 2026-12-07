@@ -255,3 +255,15 @@ details p { margin: .6em 0 0; }
 .site-header .wrap { max-width: 1260px; }
 .nav { flex-wrap: nowrap; }
 @media (max-width: 1140px) { .nav { flex-wrap: wrap; } }
+
+/* photos */
+.photo-strip-wrap { padding: 8px 0 40px; }
+.photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.photo-strip figure { margin: 0; }
+.photo-strip img, .wide-photo img, .portrait img { width: 100%; height: auto; border-radius: 14px; display: block; }
+.photo-strip figcaption, .wide-photo figcaption, .portrait figcaption { font-size: .85rem; color: var(--muted); margin-top: .45em; }
+.photo-note { margin: 12px 0 0; }
+@media (max-width: 640px) { .photo-strip { grid-template-columns: 1fr 1fr; } .photo-strip figure:last-child { display: none; } }
+.wide-photo { margin: 1em 0 1.4em; max-width: 860px; }
+.portrait { float: right; width: 240px; margin: 4px 0 16px 26px; }
+@media (max-width: 640px) { .portrait { float: none; width: 100%; max-width: 360px; margin: 0 0 16px; } }
