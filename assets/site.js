@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
       v.preload = "metadata";
       v.playsInline = true;
       v.src = src;
+      v.poster = src.replace("films/", "films/posters/").replace(".mp4", ".jpg");
       v.setAttribute("aria-label", title);
       el.replaceWith(v);
     } else {
