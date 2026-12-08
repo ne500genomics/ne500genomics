@@ -11,6 +11,13 @@ var FILMS = {
 };
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Open links to other websites in a new tab, keeping this site open.
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.hostname && a.hostname !== location.hostname) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+  });
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.querySelector(".nav");
   if (toggle && nav) {
