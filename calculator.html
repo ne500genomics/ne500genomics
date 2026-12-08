@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=20261208b">
-<script src="assets/site.js?v=20261208b" defer></script>
+<link rel="stylesheet" href="assets/styles.css?v=20261208c">
+<script src="assets/site.js?v=20261208c" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ne500 Genomics">
 <meta property="og:title" content="Diversity calculator | Ne500 Genomics">
@@ -52,7 +52,6 @@
         <button type="button" data-preset="none">Do nothing</button>
         <button type="button" data-preset="link">Restore a link</button>
         <button type="button" data-preset="rescue">Genetic rescue</button>
-        <button type="button" data-preset="habitat">Double the habitat</button>
       </div>
       <p class="note" id="preset-note"></p>
 
@@ -93,6 +92,11 @@
         <div class="stat"><div class="stat-label" id="out-div-label">Diversity left after 100 years</div><div class="stat-value" id="out-div">-</div><div class="stat-sub" id="out-div-sub"></div></div>
         <div class="stat"><div class="stat-label" id="out-f-label">Inbreeding after 100 years</div><div class="stat-value" id="out-f">-</div><div class="stat-sub" id="out-f-sub"></div></div>
       </div>
+      <dl class="calc-key">
+        <div><dt>Effective population size (Ne)</dt><dd>The size of an ideal population that would lose diversity at the same rate as yours. Below 50 risks inbreeding problems soon; above 500 keeps the ability to adapt.</dd></div>
+        <div><dt>Diversity left</dt><dd>The share of today's genetic diversity (heterozygosity) still present at the end of the period. 100% means nothing lost.</dd></div>
+        <div><dt>Inbreeding (F)</dt><dd>The inbreeding coefficient: the chance that the two copies of a gene in an animal are identical because both came from the same ancestor. 0 means no new inbreeding, 0.125 is like the offspring of first cousins and 0.25 like the offspring of full siblings or a parent and its young. Here F counts only inbreeding that builds up from today.</dd></div>
+      </dl>
       <figure class="calc-chart">
         <svg id="chart" viewBox="0 0 640 360" role="img" aria-labelledby="chart-title"><title id="chart-title">Genetic diversity remaining over time</title></svg>
         <figcaption><span class="key key-solid"></span> Your population &nbsp; <span class="key key-dash"></span> Populations with an Ne of 50 and 500, for comparison &nbsp; <span class="key key-dot"></span> Your population with no new animals (shown when you add some). The vertical axis shows the share of today's genetic diversity remaining; it does not always start at 0%.</figcaption>
@@ -115,6 +119,16 @@
   <h2>How this works</h2>
   <p>In every generation, chance decides which genetic variants are passed on. In a population with an effective size of Ne, about 1 / (2 &times; Ne) of the remaining diversity is lost each generation, and inbreeding rises by the same amount. New, unrelated animals bring variation back in. The calculator repeats this generation by generation.</p>
   <p>Runs of homozygosity are worked out from the same model. Each generation back to a shared ancestor adds two chances for recombination to cut a shared stretch, so a stretch inherited from an ancestor k generations back is, on average, about 100 / (2 &times; k) centimorgans long. Long runs therefore point to recent inbreeding, and short runs to older inbreeding. In real genomes, short runs from the deep past are always present, and very short runs can be hard to detect.</p>
+  <h3 id="built">How we built this calculator</h3>
+  <p>We wrote this calculator ourselves, using standard population genetics equations found in conservation genetics textbooks. It runs entirely in your web browser: nothing you enter is sent to us or stored.</p>
+  <ul class="qlist">
+    <li><strong>Effective population size.</strong> Either the value you enter, or the number of adults multiplied by the Ne/N ratio you choose. Wild populations often have Ne around a tenth to a fifth of the number counted, but this varies a lot between species and sites.</li>
+    <li><strong>Inbreeding and diversity.</strong> Each generation, inbreeding rises by 1 / (2 &times; Ne) of what is left to lose (the classic Wright&ndash;Fisher model of an ideal population). New animals are treated as arriving from a large, unrelated population, each generation, and breeding as successfully as residents (an &ldquo;island model&rdquo; of migration). Diversity left is 1 &minus; F.</li>
+    <li><strong>Levelling off with new animals.</strong> With a steady trickle of new animals, inbreeding settles at a balance where what drift adds equals what newcomers remove, roughly F = 1 / (1 + 4 &times; the number of new animals per generation).</li>
+    <li><strong>Runs of homozygosity.</strong> Inbreeding is split by how many generations back the shared ancestor lived, and each is converted to an expected run length, assuming about 1 centimorgan per megabase.</li>
+    <li><strong>Years.</strong> Generations are converted to years using the generation time you enter.</li>
+  </ul>
+  <p>The model leaves out many things that matter in real populations, including changes in population size, uneven sex ratios, selection, new mutations and inbreeding that a population already carries. That is why the results are a rough guide only, and why measuring a population's genetics directly is so valuable.</p>
   <p>The thresholds come from the 50/500 rule: an Ne of at least 50 limits inbreeding in the short term, and at least 500 keeps a population able to adapt over the long term. <a href="about.html#name">More on Ne 50 and Ne 500</a>, or read <a href="reading.html">the research behind it</a>.</p>
   <div class="callout"><p>Want to know your population's real Ne, inbreeding and diversity? Genetic data from a handful of animals is enough to start.</p><div class="btn-row"><a class="btn" href="about.html#contact">Book a free scoping call</a><a class="btn ghost" href="methods.html">See which method you need</a></div></div>
 </div></section>
@@ -138,8 +152,7 @@
   var presetNote = {
     none: "No new animals: the population is closed.",
     link: "One unrelated animal arriving and breeding each generation, for example through a restored corridor.",
-    rescue: "Four unrelated animals added each generation from a healthy population.",
-    habitat: "Twice as many animals, for example after habitat is restored or extended."
+    rescue: "Four unrelated animals added each generation from a healthy population."
   };
   function setVal(id, v) { $(id).value = v; $(id + "-r").value = v; }
   document.querySelectorAll("[data-preset]").forEach(function (btn) {
@@ -148,11 +161,6 @@
       if (p === "none") setVal("in-mig", 0);
       if (p === "link") setVal("in-mig", 1);
       if (p === "rescue") setVal("in-mig", 4);
-      if (p === "habitat") {
-        var direct = document.querySelector('input[name="mode"]:checked').value === "direct";
-        if (direct) setVal("in-ne", Math.min(100000, Math.round(val("in-ne", 1, 100000, 30) * 2)));
-        else setVal("in-n", Math.min(100000, Math.round(val("in-n", 2, 100000, 200) * 2)));
-      }
       $("preset-note").textContent = presetNote[p];
       update();
     });
