@@ -41,7 +41,7 @@
 
 <section class="section"><div class="wrap">
   <div class="callout calc-caveat">
-    <p><strong>Illustrative only.</strong> This calculator uses a simple textbook model of genetic drift. It assumes the population stays the same size, mates at random, is not affected by selection or new mutations, and is closed apart from any new animals you add. Real populations are often smaller, more fragmented or more variable than this, and effective population size is hard to guess from a count. Treat the results as a rough guide to what might happen, not a prediction for your site. The runs of homozygosity panel is a rough guide too: it assumes about 1 centimorgan of recombination per megabase, which varies between species, and it shows only inbreeding built up over the period you choose, not the runs a population already carries today. Only genetic data can tell you where a population really stands.</p>
+    <p><strong>Illustrative only.</strong> This calculator uses a simple textbook model of genetic drift. It assumes the population stays the same size, mates at random, is not affected by selection or new mutations, and is closed apart from any new animals you add. Real populations are often smaller, more fragmented or more variable than this, and effective population size is hard to guess from a count. Many real populations have also already lost diversity and built up inbreeding before today, so the calculator starts them at "100% of today's diversity" when today's level may already be depleted. Treat the results as a rough guide to what might happen, not a prediction for your site. The runs of homozygosity panel is a rough guide too: it assumes about 1 centimorgan of recombination per megabase, which varies between species, and it shows only inbreeding built up over the period you choose, not the runs a population already carries today. Only genetic data can tell you where a population really stands.</p>
   </div>
 
   <div class="calc">
@@ -94,7 +94,7 @@
       </div>
       <dl class="calc-key">
         <div><dt>Effective population size (Ne)</dt><dd>The size of an ideal population that would lose diversity at the same rate as yours. Below 50 risks inbreeding problems soon; above 500 keeps the ability to adapt.</dd></div>
-        <div><dt>Diversity left</dt><dd>The share of today's genetic diversity (heterozygosity) still present at the end of the period. 100% means nothing lost.</dd></div>
+        <div><dt>Diversity left</dt><dd>The share of today's genetic diversity (heterozygosity) still present at the end of the period. 100% means nothing lost since today, not that today's level is healthy: many populations start already depleted.</dd></div>
         <div><dt>Inbreeding (F)</dt><dd>The inbreeding coefficient: the chance that the two copies of a gene in an animal are identical because both came from the same ancestor. 0 means no new inbreeding, 0.125 is like the offspring of first cousins and 0.25 like the offspring of full siblings or a parent and its young. Here F counts only inbreeding that builds up from today.</dd></div>
       </dl>
       <figure class="calc-chart">
@@ -128,7 +128,7 @@
     <li><strong>Runs of homozygosity.</strong> Inbreeding is split by how many generations back the shared ancestor lived, and each is converted to an expected run length, assuming about 1 centimorgan per megabase.</li>
     <li><strong>Years.</strong> Generations are converted to years using the generation time you enter.</li>
   </ul>
-  <p>The model leaves out many things that matter in real populations, including changes in population size, uneven sex ratios, selection, new mutations and inbreeding that a population already carries. That is why the results are a rough guide only, and why measuring a population's genetics directly is so valuable.</p>
+  <p>The model leaves out many things that matter in real populations, including changes in population size, uneven sex ratios, selection and new mutations. It also starts every population at today's level, so it cannot show diversity that has already been lost or inbreeding a population already carries; many small, isolated UK populations will have lost a good deal already. That is why the results are a rough guide only, and why measuring a population's genetics directly is so valuable.</p>
   <p>The thresholds come from the 50/500 rule: an Ne of at least 50 limits inbreeding in the short term, and at least 500 keeps a population able to adapt over the long term. <a href="about.html#name">More on Ne 50 and Ne 500</a>, or read <a href="reading.html">the research behind it</a>.</p>
   <div class="callout"><p>Want to know your population's real Ne, inbreeding and diversity? Genetic data from a handful of animals is enough to start.</p><div class="btn-row"><a class="btn" href="about.html#contact">Book a free scoping call</a><a class="btn ghost" href="methods.html">See which method you need</a></div></div>
 </div></section>
