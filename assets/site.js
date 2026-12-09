@@ -1,13 +1,13 @@
 // Film sources: files in the films/ folder of this site.
 var FILMS = {
-  "hidden-decline": "films/hidden-decline.mp4?v=075",
-  "hidden-harm": "films/hidden-harm.mp4?v=075",
-  "divided": "films/divided.mp4?v=075",
-  "reconnected": "films/reconnected.mp4?v=075",
-  "genetic-rescue": "films/genetic-rescue.mp4?v=075",
-  "think-before-you-move": "films/think-before-you-move.mp4?v=075",
-  "starting-again": "films/starting-again.mp4?v=075",
-  "sample-to-report": "films/sample-to-report.mp4?v=075"
+  "hidden-decline": "films/hidden-decline.mp4?v=075b",
+  "hidden-harm": "films/hidden-harm.mp4?v=075b",
+  "divided": "films/divided.mp4?v=075b",
+  "reconnected": "films/reconnected.mp4?v=075b",
+  "genetic-rescue": "films/genetic-rescue.mp4?v=075b",
+  "think-before-you-move": "films/think-before-you-move.mp4?v=075b",
+  "starting-again": "films/starting-again.mp4?v=075b",
+  "sample-to-report": "films/sample-to-report.mp4?v=075b"
 };
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
       v.preload = "metadata";
       v.playsInline = true;
       v.src = src;
-      v.poster = src.replace("films/", "films/posters/").replace(".mp4?v=075", ".jpg");
+      v.poster = src.replace("films/", "films/posters/").replace(".mp4?v=075b", ".jpg?v=075b");
       v.setAttribute("aria-label", title);
       el.replaceWith(v);
     } else {
