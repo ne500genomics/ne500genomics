@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=20261223t">
+<link rel="stylesheet" href="assets/styles.css?v=20261223v">
 <script src="assets/site.js?v=20261223a" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ne500 Genomics">
@@ -259,8 +259,8 @@
     };
     var cs = getComputedStyle(document.documentElement);
     var ink = cs.getPropertyValue("--ink").trim() || "#1D2420", muted = cs.getPropertyValue("--muted").trim() || "#5D685F",
-        line = cs.getPropertyValue("--line").trim() || "#D7DDD5", moss = cs.getPropertyValue("--moss").trim() || "#3F5B2E",
-        amber = cs.getPropertyValue("--amber").trim() || "#B06E14";
+        line = cs.getPropertyValue("--line").trim() || "#D7DDD5", moss = cs.getPropertyValue("--copper").trim() || "#8A4322",
+        amber = cs.getPropertyValue("--ref").trim() || "#2F5F8F";
     var h = '<title id="chart-title">Genetic diversity remaining over time</title>';
     var tstep = (1 - ymin) <= 0.5 ? 0.1 : 0.25, ticks = [];
     for (var tv = 1; tv >= ymin - 1e-9; tv -= tstep) ticks.push(Math.round(tv * 100) / 100);
