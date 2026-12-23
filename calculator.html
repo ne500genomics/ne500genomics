@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css?v=20261208c">
-<script src="assets/site.js?v=20261209d" defer></script>
+<script src="assets/site.js?v=20261223a" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ne500 Genomics">
 <meta property="og:title" content="Diversity calculator | Ne500 Genomics">
@@ -41,7 +41,7 @@
 
 <section class="section"><div class="wrap">
   <div class="callout calc-caveat">
-    <p><strong>Illustrative only.</strong> This calculator uses a simple textbook model of genetic drift. It assumes the population stays the same size, mates at random, is not affected by selection or new mutations, and is closed apart from any new animals you add. Real populations are often smaller, more fragmented or more variable than this, and effective population size is hard to guess from a count. Many real populations have also already lost diversity and built up inbreeding before today, so the calculator starts them at "100% of today's diversity" when today's level may already be depleted. Treat the results as a rough guide to what might happen, not a prediction for your site. The runs of homozygosity panel is a rough guide too: it assumes about 1 centimorgan of recombination per megabase, which varies between species, and it shows only inbreeding built up over the period you choose, not the runs a population already carries today. Only genetic data can tell you where a population really stands.</p>
+    <p><strong>Illustrative only.</strong> This calculator uses a simple textbook model of genetic drift. It assumes the population stays the same size, mates at random, is not affected by selection or new mutations, and is closed apart from any new animals you add. Real populations are often smaller, more fragmented or more variable than this, and effective population size is hard to guess from a count. Many real populations have also already lost diversity and built up inbreeding before today, so the calculator starts them at "100% of today's diversity" when today's level may already be depleted. Treat the results as a rough guide to what might happen, not a prediction for your site. The runs of homozygosity panel is a rough guide too: it assumes about 1 centimorgan of recombination per megabase, which varies between species (in amphibians with very large genomes, such as newts, runs of a given length are much older than shown), and it shows only inbreeding built up over the period you choose, not the runs a population already carries today. Only genetic data can tell you where a population really stands.</p>
   </div>
 
   <div class="calc">
@@ -95,7 +95,7 @@
       <dl class="calc-key">
         <div><dt>Effective population size (Ne)</dt><dd>The size of an ideal population that would lose diversity at the same rate as yours. Below 50 risks inbreeding problems soon; above 500 keeps the ability to adapt.</dd></div>
         <div><dt>Diversity left</dt><dd>The share of today's genetic diversity (heterozygosity) still present at the end of the period. 100% means nothing lost since today, not that today's level is healthy: many populations start already depleted.</dd></div>
-        <div><dt>Inbreeding (F)</dt><dd>The inbreeding coefficient: the chance that the two copies of a gene in an animal are identical because both came from the same ancestor. 0 means no new inbreeding, 0.125 is like the offspring of first cousins and 0.25 like the offspring of full siblings or a parent and its young. Here F counts only inbreeding that builds up from today.</dd></div>
+        <div><dt>Inbreeding (F)</dt><dd>The inbreeding coefficient: the chance that the two copies of a gene in an animal are identical because both came from the same ancestor. 0 means no new inbreeding, 0.0625 is like the offspring of first cousins, 0.125 like the offspring of half siblings, and 0.25 like the offspring of full siblings or a parent and its young. Here F counts only inbreeding that builds up from today.</dd></div>
       </dl>
       <figure class="calc-chart">
         <svg id="chart" viewBox="0 0 640 360" role="img" aria-labelledby="chart-title"><title id="chart-title">Genetic diversity remaining over time</title></svg>
@@ -124,7 +124,7 @@
   <ul class="qlist">
     <li><strong>Effective population size.</strong> Either the value you enter, or the number of adults multiplied by the Ne/N ratio you choose. Wild populations often have Ne around a tenth to a fifth of the number counted, but this varies a lot between species and sites.</li>
     <li><strong>Inbreeding and diversity.</strong> Each generation, inbreeding rises by 1 / (2 &times; Ne) of what is left to lose (the classic Wright&ndash;Fisher model of an ideal population). New animals are treated as arriving from a large, unrelated population, each generation, and breeding as successfully as residents (an &ldquo;island model&rdquo; of migration). Diversity left is 1 &minus; F.</li>
-    <li><strong>Levelling off with new animals.</strong> With a steady trickle of new animals, inbreeding settles at a balance where what drift adds equals what newcomers remove, roughly F = 1 / (1 + 4 &times; the number of new animals per generation).</li>
+    <li><strong>Levelling off with new animals.</strong> With a steady trickle of new animals, inbreeding settles at a balance where what drift adds equals what newcomers remove, roughly F = 1 / (1 + 4 &times; the number of new animals that breed successfully per generation).</li>
     <li><strong>Runs of homozygosity.</strong> Inbreeding is split by how many generations back the shared ancestor lived, and each is converted to an expected run length, assuming about 1 centimorgan per megabase.</li>
     <li><strong>Years.</strong> Generations are converted to years using the generation time you enter.</li>
   </ul>
@@ -217,10 +217,10 @@
     $("out-f-label").textContent = "Inbreeding after " + years + " years";
     $("out-f").textContent = "F = " + (1 - last).toFixed(3);
 
-    // generation when F passes 0.125 (offspring of first cousins)
+    // generation when F passes 0.125 (offspring of half siblings)
     var cousin = -1;
     for (var t = 1; t < s.length; t++) { if (1 - s[t] >= 0.125) { cousin = t; break; } }
-    $("out-f-sub").textContent = cousin > 0 ? "like first-cousin offspring by year " + Math.round(cousin * gen) : "stays below first-cousin level (0.125)";
+    $("out-f-sub").textContent = cousin > 0 ? "like half-sibling offspring by year " + Math.round(cousin * gen) : "stays below half-sibling level (0.125)";
 
     var eq = mig > 0 ? 1 - 1 / (1 + 4 * mig * (1 - 1 / (2 * ne))) : null;
     var txt = "With an effective size of " + fmtNe(ne) + (direct ? "" : " (from " + n.toLocaleString("en-GB") + " animals)") +
